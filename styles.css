@@ -71,7 +71,7 @@ button { font: inherit; }
 .menu-button { display: none; border: 0; background: none; color: var(--ink); font-size: .82rem; font-weight: 700; }
 
 .hero { padding-top: clamp(4rem, 8vw, 7rem); }
-.hero-grid { display: grid; grid-template-columns: 1.04fr .96fr; align-items: center; gap: clamp(2rem, 7vw, 7rem); }
+.hero-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(2rem, 5vw, 5.5rem); }
 .hero-copy h1, h2, h3, p { overflow-wrap: break-word; }
 .hero h1 { max-width: 720px; margin: 0; font-size: clamp(3rem, 6vw, 5.75rem); line-height: 1.1; letter-spacing: -.09em; }
 .hero h1 em { color: var(--mint); font-family: inherit; font-style: normal; letter-spacing: inherit; }
@@ -90,7 +90,7 @@ button { font: inherit; }
 .media-frame figcaption, .gallery-item figcaption { position: absolute; left: .85rem; bottom: .75rem; margin: 0; color: #fff; font-size: .69rem; font-weight: 600; text-shadow: 0 1px 8px #000; }
 .media-frame::after, .gallery-item::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, .56)); pointer-events: none; }
 .media-frame figcaption, .gallery-item figcaption { z-index: 1; }
-.media-frame--hero { height: clamp(360px, 46vw, 560px); border-radius: 0 120px 0 0; }
+.media-frame--hero { height: clamp(340px, 38vw, 470px); border-radius: 0 120px 0 0; }
 .hero-stamp { position: absolute; display: grid; place-items: center; width: 94px; height: 94px; border-radius: 50%; color: var(--ink); font: 500 .71rem/1.35 var(--mono); letter-spacing: .07em; text-align: center; }
 .stamp--one { left: -1.5rem; bottom: 1rem; background: var(--yellow); transform: rotate(-9deg); }
 .stamp--two { right: -1.4rem; top: -1rem; background: var(--coral); transform: rotate(12deg); }
