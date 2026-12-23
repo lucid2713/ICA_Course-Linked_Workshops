@@ -14,13 +14,39 @@ function closeMenu() {
   menuButton.textContent = '메뉴';
 }
 
+function requestParentScroll(link, event) {
+  const selector = link.getAttribute('href');
+  const target = selector?.startsWith('#') ? document.querySelector(selector) : null;
+
+  if (!target || window.parent === window) return false;
+
+  event.preventDefault();
+  const offset = target.getBoundingClientRect().top + window.scrollY;
+
+  window.parent.postMessage(
+    {
+      type: 'ica-workshop-scroll',
+      offset,
+    },
+    'https://culture.snu.ac.kr'
+  );
+
+  window.history.replaceState(null, '', selector);
+  return true;
+}
+
 menuButton?.addEventListener('click', () => {
   const isOpen = navigation.classList.toggle('is-open');
   menuButton.setAttribute('aria-expanded', String(isOpen));
   menuButton.textContent = isOpen ? '닫기' : '메뉴';
 });
 
-navLinks.forEach((link) => link.addEventListener('click', closeMenu));
+navLinks.forEach((link) =>
+  link.addEventListener('click', (event) => {
+    requestParentScroll(link, event);
+    closeMenu();
+  })
+);
 window.addEventListener('scroll', updateHeader, { passive: true });
 updateHeader();
 
