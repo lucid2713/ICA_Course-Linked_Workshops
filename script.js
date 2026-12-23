@@ -14,13 +14,7 @@ function closeMenu() {
   menuButton.textContent = '메뉴';
 }
 
-function requestParentScroll(link, event) {
-  const selector = link.getAttribute('href');
-  const target = selector?.startsWith('#') ? document.querySelector(selector) : null;
-
-  if (!target || window.parent === window) return false;
-
-  event.preventDefault();
+function postParentScroll(target) {
   const offset = target.getBoundingClientRect().top + window.scrollY;
 
   window.parent.postMessage(
@@ -30,6 +24,16 @@ function requestParentScroll(link, event) {
     },
     'https://culture.snu.ac.kr'
   );
+}
+
+function requestParentScroll(link, event) {
+  const selector = link.getAttribute('href');
+  const target = selector?.startsWith('#') ? document.querySelector(selector) : null;
+
+  if (!target || window.parent === window) return false;
+
+  event.preventDefault();
+  postParentScroll(target);
 
   window.history.replaceState(null, '', selector);
   return true;
@@ -47,6 +51,21 @@ navLinks.forEach((link) =>
     closeMenu();
   })
 );
+
+window.addEventListener('message', (event) => {
+  if (event.origin !== 'https://culture.snu.ac.kr') return;
+
+  const targetSelector = event.data?.target;
+  const target =
+    event.data?.type === 'ica-workshop-scroll-to' &&
+    typeof targetSelector === 'string' &&
+    targetSelector.startsWith('#')
+      ? document.querySelector(targetSelector)
+      : null;
+
+  if (target) postParentScroll(target);
+});
+
 window.addEventListener('scroll', updateHeader, { passive: true });
 updateHeader();
 
