@@ -58,6 +58,7 @@ button { font: inherit; }
   border-color: var(--line);
   box-shadow: 0 5px 20px rgba(16, 16, 15, .04);
 }
+.is-embedded .site-header { display: none; }
 .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
 .brand { display: inline-flex; align-items: center; gap: .7rem; line-height: 1.2; }
 .brand-mark { display: block; width: 112px; flex: 0 0 auto; }

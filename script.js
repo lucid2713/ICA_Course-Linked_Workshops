@@ -1,3 +1,7 @@
+if (window.parent !== window) {
+  document.documentElement.classList.add('is-embedded');
+}
+
 const header = document.querySelector('.site-header');
 const menuButton = document.querySelector('.menu-button');
 const navigation = document.querySelector('.primary-nav');
